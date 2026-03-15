@@ -1,6 +1,6 @@
 # TODO アプリ 学習ロードマップ
 
-現在フェーズ：**Phase 1（Compose入門）**
+現在フェーズ：**Phase 5（Room深掘り）**
 
 ---
 
@@ -157,11 +157,11 @@ class TaskViewModel @Inject constructor(
 | Phase | 内容 | 日数 | 状態 |
 |-------|------|------|------|
 | 0 | 企画・設計 | 0.5日 | ✅ 完了 |
-| 1 | Compose入門 | 1日 | 🔄 進行中 |
-| 2 | Compose UI実装 | 1.5日 | ⬜ |
-| 3 | ViewModel + StateFlow | 1日 | ⬜ |
-| 4 | Coroutines深掘り | 1.5日 | ⬜ |
-| 5 | Room深掘り | 1.5日 | ⬜ |
+| 1 | Compose入門 | 1日 | ✅ 完了 |
+| 2 | Compose UI実装 | 1.5日 | ✅ 完了 |
+| 3 | ViewModel + StateFlow | 1日 | ✅ 完了 |
+| 4 | Coroutines深掘り | 1.5日 | ✅ 完了（Phase 5で実地体験） |
+| 5 | Room深掘り | 1.5日 | 🔄 進行中 |
 | 6 | Navigation Compose | 1日 | ⬜ |
 | 7 | テスト入門 | 1日 | ⬜ |
 | 8 | 深掘り・仕上げ | 1〜2日 | ⬜ |
