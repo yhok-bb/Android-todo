@@ -1,39 +1,54 @@
 package com.example.todoapp.model
 
+import android.content.Context
+import android.text.Editable
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.room.Room
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class TaskViewModel: ViewModel() {
-    private var _tasks = MutableStateFlow<List<Task>>(listOf(
-        Task(title = "掃除する"),
-        Task(title = "勉強する"),
-    ))
-    val tasks: StateFlow<List<Task>> = _tasks
+class TaskViewModel(val repository: TaskRepository): ViewModel() {
+    val tasks: StateFlow<List<Task>> = repository.getTasks().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = listOf()
+    )
 
     fun addTask(task: Task) {
         viewModelScope.launch {
-            _tasks.value = _tasks.value + task
+           repository.create(task)
         }
     }
 
     fun toggleTask(task: Task) {
         viewModelScope.launch {
-            _tasks.value = _tasks.value.map { t ->
-                if(t == task) {
-                    t.copy(isDone = !t.isDone)
-                } else {
-                    t
-                }
-            }
+            val updateTask = task.copy(isDone = !task.isDone)
+            repository.update(updateTask)
         }
     }
 
     fun removeTask(task: Task) {
         viewModelScope.launch {
-            _tasks.value = _tasks.value.filter { it != task }
+            repository.delete(task)
+        }
+    }
+    
+    companion object {
+        fun Factory(context: Context): ViewModelProvider.Factory {
+            return object : ViewModelProvider.Factory {
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    val db =
+                        AppDatabase.getDatabase(context)
+                    val repository = TaskRepositoryImpl(db.taskDao())
+                    @Suppress("UNCHECKED_CAST")
+                    return TaskViewModel(repository) as T
+                }
+            }
+
         }
     }
 }
