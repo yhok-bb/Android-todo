@@ -35,6 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.todoapp.model.Task
 import com.example.todoapp.model.TaskViewModel
+import com.example.todoapp.ui.TaskForm
+import com.example.todoapp.ui.TaskList
+import com.example.todoapp.ui.TaskRow
 import com.example.todoapp.ui.theme.TodoAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -44,7 +47,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TodoAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+                    TaskList(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding),
                     )
@@ -54,69 +57,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable
-fun Greeting(name: String,
-             modifier: Modifier = Modifier,
-             viewModel: TaskViewModel = viewModel(factory = TaskViewModel.Factory(LocalContext.current))) {
-    var text by remember { mutableStateOf("") }
-    val tasks by viewModel.tasks.collectAsState()
-    Column {
-        LazyColumn(modifier = Modifier.safeDrawingPadding().padding(20.dp)) {
-            itemsIndexed(tasks) { index, task ->
-                TaskRow(
-                    task,
-                    onToggle = { viewModel.toggleTask(task) },
-                    onRemove = { viewModel.removeTask(task) }
-                )
-                HorizontalDivider(thickness = 2.dp)
-            }
-        }
-        Column {
-            OutlinedTextField(
-                value = text,
-                onValueChange = { text = it },
-                placeholder = { Text(text = "タスクを入力してください") },
-            )
-                Button(onClick = {
-                    if(text.isNotBlank()) {
-                        viewModel.addTask(Task(title = text))
-                        text = ""
-                    }
-                }) {
-                    Text("追加")
-                }
-        }
-    }
-}
-
-@Composable
-fun TaskRow(task: Task, onToggle: () -> Unit, onRemove: () -> Unit) {
-    Row(
-        modifier = Modifier.padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Checkbox(
-            checked = task.isDone,
-            onCheckedChange = {
-                onToggle()
-            },
-        )
-        Text(
-            text = task.title,
-            modifier = Modifier.weight(1f)
-        )
-        IconButton(onClick = {
-            onRemove()
-        }) {
-            Icon(imageVector = Icons.Default.Delete, contentDescription = "削除")
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun TaskListPreview() {
     TodoAppTheme {
-        Greeting("Android")
+        TaskList("Android")
     }
 }
